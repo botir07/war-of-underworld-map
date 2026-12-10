@@ -371,6 +371,7 @@ namespace ProjectAlice
         {
             if (!_agent.isOnNavMesh || !NavMesh.SamplePosition(target, out var hit, 3f, NavMesh.AllAreas))
             {
+                StopMoving();
                 lastActionResult = AliceActionResults.InvalidTarget;
                 return;
             }
@@ -383,6 +384,7 @@ namespace ProjectAlice
             }
             else
             {
+                StopMoving();
                 lastActionResult = AliceActionResults.InvalidTarget;
             }
         }
