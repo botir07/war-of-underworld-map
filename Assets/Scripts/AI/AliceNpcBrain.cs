@@ -334,6 +334,7 @@ namespace ProjectAlice
         private void ExecuteDecision(AliceDecision decision)
         {
             string action = decision.action.Trim().ToLowerInvariant();
+            bool continuePatrol = action == AliceActions.Patrol && currentAction == AliceActions.Patrol && _moving;
             currentAction = action;
             _collectTarget = null;
 
@@ -349,7 +350,8 @@ namespace ProjectAlice
                     Collect();
                     break;
                 case AliceActions.Patrol:
-                    Patrol();
+                    if (!continuePatrol)
+                        Patrol();
                     break;
                 case AliceActions.Idle:
                     StopMoving();
