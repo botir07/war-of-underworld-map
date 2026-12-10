@@ -18,6 +18,17 @@ Scripts:
 Generator `Assets/ALICE_Generated/` ichiga materiallar va NavMesh (`AliceArenaNavMesh_<SceneName>.asset`) ni saqlaydi
 va `Resource` tegini avtomatik qo'shadi. ALICE server LAN'da oddiy `http://` orqali ishlagani uchun `Player Settings → Other → Allow downloads over HTTP` ni ham `Always allowed` ga o'rnatadi. Qayta bosilsa eski map o'chirilib yangisi quriladi.
 
+## Test server
+
+Haqiqiy ALICE tayyor bo'lmasa, `Server/alice_server.py` bilan sinab ko'ring (faqat Python standart kutubxonasi, Python 3.8+):
+
+```bash
+python Server/alice_server.py --host 0.0.0.0 --port 8000
+```
+
+`serverUrl` = `http://<noutbuk-LAN-IP>:8000/decide`. Windows Firewall 8000-portga ruxsat so'rasa, **Private network** uchun ruxsat bering.
+Rollar: `Collector` resurslarni yig'adi, `Scout` patrul/razvedka qiladi, `Guard` qo'riqlash nuqtalari orasida yuradi va yaqin NPC'ni ko'rsa to'xtaydi.
+
 ## Server kontrakti
 
 NPC har `decisionInterval` soniyada `POST serverUrl` (`Content-Type: application/json`) yuboradi:
