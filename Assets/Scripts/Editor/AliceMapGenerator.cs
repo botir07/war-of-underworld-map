@@ -77,6 +77,7 @@ public static class AliceMapGenerator
         EnsureTag(AliceNpcBrain.ResourceTag);
         EnsureFolder("Assets", "ALICE_Generated");
         EnsureFolder(GeneratedFolder, "Materials");
+        AllowHttpForLanServer();
 
         DeleteExistingRoot();
 
@@ -121,6 +122,15 @@ public static class AliceMapGenerator
         tags.GetArrayElementAtIndex(tags.arraySize - 1).stringValue = tag;
         tagManager.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
+    }
+
+    // The ALICE server is reached over plain http on the LAN; Unity 6 blocks http by default.
+    private static void AllowHttpForLanServer()
+    {
+        if (PlayerSettings.insecureHttpOption == InsecureHttpOption.AlwaysAllowed)
+            return;
+        PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
+        Debug.Log("[ALICE] Player Settings: 'Allow downloads over HTTP' set to 'Always allowed' for the LAN ALICE server.");
     }
 
     private static void EnsureFolder(string parent, string name)

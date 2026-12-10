@@ -16,7 +16,7 @@ Scripts:
 5. **Play** ni bosing. Server o'chiq bo'lsa NPC'lar lokal rejimda tasodifiy yurishadi (Console'da bitta ogohlantirish).
 
 Generator `Assets/ALICE_Generated/` ichiga materiallar va NavMesh (`AliceArenaNavMesh.asset`) ni saqlaydi
-va `Resource` tegini avtomatik qo'shadi. Qayta bosilsa eski map o'chirilib yangisi quriladi.
+va `Resource` tegini avtomatik qo'shadi. ALICE server LAN'da oddiy `http://` orqali ishlagani uchun `Player Settings → Other → Allow downloads over HTTP` ni ham `Always allowed` ga o'rnatadi. Qayta bosilsa eski map o'chirilib yangisi quriladi.
 
 ## Server kontrakti
 
