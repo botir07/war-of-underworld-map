@@ -53,7 +53,8 @@ def decide_guard(state, memory):
     if close:
         return decision("idle", f"Watching {close[0].get('npc_id')}.", say="Halt, who goes there?")
 
-    if state.get("last_action_result") != "in_progress" or "post" not in memory:
+    finished_walk = state.get("last_action") == "move_to" and state.get("last_action_result") != "in_progress"
+    if "post" not in memory or finished_walk:
         memory["post"] = (memory.get("post", -1) + 1) % len(GUARD_POSTS)
     x, z = GUARD_POSTS[memory["post"]]
     return decision("move_to", f"Walking to guard post {memory['post'] + 1}.", {"x": x, "y": 0.0, "z": z})
