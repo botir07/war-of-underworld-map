@@ -277,7 +277,9 @@ public static class AliceMapGenerator
     private static void SetupLighting(Transform root)
     {
         Light sun = null;
+#pragma warning disable CS0618 // sort-mode overloads are obsolete in 6000.3+, but the only ones in 6000.0
         foreach (var light in Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+#pragma warning restore CS0618
         {
             if (light.type == LightType.Directional)
             {
@@ -351,7 +353,9 @@ public static class AliceMapGenerator
         Camera cam = Camera.main;
         if (cam == null)
         {
+#pragma warning disable CS0618 // sort-mode overloads are obsolete in 6000.3+, but the only ones in 6000.0
             var cams = Object.FindObjectsByType<Camera>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+#pragma warning restore CS0618
             cam = cams.Length > 0 ? cams[0] : null;
         }
 
