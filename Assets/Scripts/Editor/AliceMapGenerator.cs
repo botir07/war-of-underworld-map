@@ -14,7 +14,6 @@ public static class AliceMapGenerator
     private const string RootName = "--- ALICE_GENERATED_MAP ---";
     private const string GeneratedFolder = "Assets/ALICE_Generated";
     private const string MaterialsFolder = GeneratedFolder + "/Materials";
-    private const string NavMeshAssetPath = GeneratedFolder + "/AliceArenaNavMesh.asset";
     private const float ArenaSize = 40f;
     private const float WallHeight = 3f;
     private const float WallThickness = 1f;
@@ -259,12 +258,18 @@ public static class AliceMapGenerator
             return null;
         }
 
-        data.name = "AliceArenaNavMesh";
-        if (AssetDatabase.LoadAssetAtPath<NavMeshData>(NavMeshAssetPath) != null)
-            AssetDatabase.DeleteAsset(NavMeshAssetPath);
-        AssetDatabase.CreateAsset(data, NavMeshAssetPath);
+        // One asset per scene so regenerating one scene never breaks another scene's NPCs.
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (string.IsNullOrEmpty(sceneName))
+            sceneName = "Untitled";
+        string assetPath = $"{GeneratedFolder}/AliceArenaNavMesh_{sceneName}.asset";
+
+        data.name = $"AliceArenaNavMesh_{sceneName}";
+        if (AssetDatabase.LoadAssetAtPath<NavMeshData>(assetPath) != null)
+            AssetDatabase.DeleteAsset(assetPath);
+        AssetDatabase.CreateAsset(data, assetPath);
         AssetDatabase.SaveAssets();
-        return AssetDatabase.LoadAssetAtPath<NavMeshData>(NavMeshAssetPath);
+        return AssetDatabase.LoadAssetAtPath<NavMeshData>(assetPath);
     }
 
     // -------------------------------------------------- Lighting & Camera
