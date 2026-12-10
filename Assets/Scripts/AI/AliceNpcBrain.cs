@@ -181,7 +181,25 @@ namespace ProjectAlice
             request.SetRequestHeader("Content-Type", "application/json");
             request.timeout = requestTimeoutSeconds;
 
-            yield return request.SendWebRequest();
+            UnityWebRequestAsyncOperation operation = null;
+            string sendError = null;
+            try
+            {
+                operation = request.SendWebRequest();
+            }
+            catch (Exception e)
+            {
+                // e.g. InvalidOperationException when "Allow downloads over HTTP" is disabled.
+                sendError = e.Message;
+            }
+
+            if (sendError != null)
+            {
+                HandleServerFailure(sendError);
+                yield break;
+            }
+
+            yield return operation;
 
             if (this == null)
                 yield break;
