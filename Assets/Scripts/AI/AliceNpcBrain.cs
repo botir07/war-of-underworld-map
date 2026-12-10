@@ -483,7 +483,10 @@ namespace ProjectAlice
             {
                 if (!_collectTarget.activeInHierarchy)
                 {
+                    StopMoving();
                     _collectTarget = null;
+                    lastActionResult = AliceActionResults.NoResourceInRange;
+                    return;
                 }
                 else if (Vector3.Distance(transform.position, _collectTarget.transform.position) <= collectRadius)
                 {
